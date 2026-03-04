@@ -1,5 +1,4 @@
-# Projeto base para aula de Acessibilidade
-ATIVIDADE 1:
+# ATIVIDADE 1:
 
 1- Criar 2 botões que interagem com o tamanho da fonte (font size)
 2- Um botão para aumentar a fonte e um para diminuir
