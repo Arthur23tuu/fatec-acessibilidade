@@ -242,6 +242,44 @@
       color: var(--muted);
       font-size: .95em;
     }
+    /* =========================
+   CONTROLE DE FONTE
+========================= */
+
+.font-controls{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 12px;
+}
+
+.font-label{
+  font-size: .9em;
+  color: var(--muted);
+}
+
+.font-btn{
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(17,24,39,.8);
+  color: var(--text);
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .15s ease;
+}
+
+/* foco visível para acessibilidade */
+.font-btn:focus{
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.font-btn:hover{
+  background: rgba(34,197,94,.15);
+}
   </style>
 </head>
 
@@ -268,10 +306,20 @@
         </div>
 
         <div class="tools">
+
+          <!-- CONTROLE DE FONTE -->
+          <div class="font-controls" aria-label="Controle de tamanho da fonte">
+            <span class="font-label">Aumente a fonte:</span>
+            <button id="decreaseFont" class="font-btn" aria-label="Diminuir tamanho da fonte">−</button>
+            <button id="increaseFont" class="font-btn" aria-label="Aumentar tamanho da fonte">+</button>
+          </div>
+        
           <div class="search" id="search">
             <div class="search-icon"></div>
             <div class="search-input">Buscar no portal… (falso input)</div>
           </div>
+        
+        </div>
          
           
         </div>
@@ -449,7 +497,30 @@
   </div>
 
   <script>
- 
+ /* =========================
+   CONTROLE DE FONTE
+========================= */
+
+const increaseBtn = document.getElementById("increaseFont");
+const decreaseBtn = document.getElementById("decreaseFont");
+
+let currentFontSize = 16; // tamanho padrão
+const minFontSize = 14;   // mínimo
+const maxFontSize = 29;   // máximo
+
+increaseBtn.addEventListener("click", () => {
+  if (currentFontSize < maxFontSize) {
+    currentFontSize += 2;
+    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
+  }
+});
+
+decreaseBtn.addEventListener("click", () => {
+  if (currentFontSize > minFontSize) {
+    currentFontSize -= 2;
+    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
+  }
+});
 
   </script>
 </body>
