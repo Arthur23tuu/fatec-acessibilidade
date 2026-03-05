@@ -280,6 +280,61 @@
 .font-btn:hover{
   background: rgba(34,197,94,.15);
 }
+/* =========================
+   MODO ALTO CONTRASTE
+========================= */
+
+.contrast-controls{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 12px;
+}
+
+.contrast-label{
+  font-size: .9em;
+  color: var(--muted);
+}
+
+.contrast-btn{
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #1f2937; /* cinza escuro */
+  color: transparent;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+/* foco acessível */
+.contrast-btn:focus{
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* quando estiver ativo */
+body.high-contrast{
+  --bg: #000000;
+  --surface: #000000;
+  --surface2: #000000;
+  --border: rgba(255,255,255,.9);
+  --text: #00ff66;
+}
+
+body.high-contrast .card,
+body.high-contrast .news-item,
+body.high-contrast .nav-item,
+body.high-contrast .pill{
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 8px rgba(255,255,255,.6);
+}
+
+body.high-contrast .contrast-btn{
+  color: #ffffff;
+}
   </style>
 </head>
 
@@ -313,6 +368,11 @@
             <button id="decreaseFont" class="font-btn" aria-label="Diminuir tamanho da fonte">−</button>
             <button id="increaseFont" class="font-btn" aria-label="Aumentar tamanho da fonte">+</button>
           </div>
+          <!-- CONTROLE DE CONTRASTE -->
+<div class="contrast-controls" aria-label="Controle de contraste">
+  <span class="contrast-label">Contraste:</span>
+  <button id="toggleContrast" class="contrast-btn" aria-label="Ativar alto contraste"></button>
+</div>
         
           <div class="search" id="search">
             <div class="search-icon"></div>
@@ -522,6 +582,23 @@ decreaseBtn.addEventListener("click", () => {
   }
 });
 
+/* =========================
+   CONTROLE DE CONTRASTE
+========================= */
+
+const contrastBtn = document.getElementById("toggleContrast");
+
+contrastBtn.addEventListener("click", () => {
+  document.body.classList.toggle("high-contrast");
+
+  const isActive = document.body.classList.contains("high-contrast");
+
+  if (isActive) {
+    contrastBtn.textContent = "✓";
+  } else {
+    contrastBtn.textContent = "";
+  }
+});
   </script>
 </body>
 </html>
