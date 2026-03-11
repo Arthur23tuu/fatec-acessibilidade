@@ -26,6 +26,6 @@
 
 3- para melhorar o contraste voce deixará as cores de fundo ainda mais escuras (black) e as bordas agr serão brancas e um pouco brilhantes. a fonte também vai ser verde agora
 
--apenas me mostre o que adicionar e onde adicionar no html
+- apenas me mostre o que adicionar e onde adicionar no html
 
 # Arthur Camargo Laranjeira
