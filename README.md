@@ -13,3 +13,5 @@
 6- padronizar um tamanho mínimo e máximo para o font-size
 
 7- sinalize da melhor forma para o usuário: "aumente a fonte:" (isso deve indicar os botões)
+
+# Arthur Camargo Laranjeira
